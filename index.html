@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Civil Service Exam Practice Test - Pretest 3 (Error Recognition)</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    max-width: 900px;
+    margin: auto;
+  }
+  .question {
+    margin-bottom: 20px;
+  }
+  .answers {
+    list-style: none;
+    padding: 0;
+  }
+  .answers li {
+    margin: 5px 0;
+  }
+  .submit-btn {
+    margin-top: 20px;
+  }
+  .result, .explanation {
+    margin-top: 30px;
+    padding: 15px;
+    border-top: 2px solid #ccc;
+  }
+  .correct { color: green; }
+  .incorrect { color: red; }
+  .advertisement img {
+    width: 100%;
+    max-width: 400px;
+    display: block;
+    margin: 0 auto 15px;
+    border-radius: 5px;
+  }
+  .underlined {
+    position: relative;
+    display: inline-block;
+  }
+  .underlined::after {
+    content: attr(data-label);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7em;
+    font-weight: bold;
+    margin-top: 1px;
+  }
+</style>
+</head>
+<body>
+
+<h1>CIVIL SERVICE EXAM PRETEST 3</h1>
+<h3>CREATED BY: CSE LEARNING ESSENTIALS</h3>
+<h2>SECTION 1: VERBAL ABILITY</h2>
+<h3>PART 3: ERROR RECOGNITION</h3>
+<p><strong>10-ITEM TEST</strong> | <strong>PASSING SCORE: 8</strong></p>
+
+<p><em>Directions:</em> For each sentence, choose the word or phrase that must be removed or replaced in order to make the sentence grammatically correct. Choose the option E if the sentence has no errors.</p>
+
+<form id="quiz-form">
+  <div id="questions-container"></div>
+  <div class="submit-btn">
+    <button type="button" onclick="submitQuiz()">Submit</button>
+  </div>
+</form>
+
+<div id="result" class="result"></div>
+<div id="explanation" class="explanation" style="display:none;"></div>
+
+<div class="social-link">
+  <p>Follow us on <a href="https://www.facebook.com/cselearningessentials/" target="_blank">Facebook</a> for more updates!</p>
+  <p>Subscribe to our YouTube Channel <a href="https://www.youtube.com/@cselearningessentialsph2023" target="_blank">here</a> for more content!</p>
+</div>
+
+<div class="advertisement">
+  <img src="images/advertisement.png" alt="Civil Service Exam Reviewer E-book">
+  <p>Avail our latest Civil Service Exam Reviewer E-books. Direct message us for more details!</p>
+</div>
+
+<script>
+const questions = [
+{
+sentence:`1. The number of <span class="underlined" data-label="A"><u>applicants</u></span> for the scholarship program <span class="underlined" data-label="B"><u>are</u></span> <span class="underlined" data-label="C"><u>increasing</u></span> <span class="underlined" data-label="D"><u>every year.</u></span>`,
+options:["A. applicants","B. are","C. increasing","D. every year","E. NO ERROR"],
+correct:"B",
+topic:"Subject-Verb Agreement (special case: The number)",
+explanation:"“The number” is singular, so the verb should be is.",
+correction:"The number of applicants for the scholarship program is increasing every year."
+},
+{
+sentence:`2. The <span class="underlined" data-label="A"><u>principal</u></span> together with the teachers <span class="underlined" data-label="B"><u>were</u></span> present <span class="underlined" data-label="C"><u>during</u></span> the <span class="underlined" data-label="D"><u>flag ceremony</u></span>.`,
+options:["A. principal","B. were","C. during","D. flag ceremony","E. NO ERROR"],
+correct:"B",
+topic:"Subject-Verb Agreement (with phrase together with)",
+explanation:"The subject is principal (singular); together with teachers does not affect verb number.",
+correction:"The principal together with the teachers was present during the flag ceremony."
+},
+{
+sentence:`3. She <span class="underlined" data-label="A"><u>borrowed</u></span> her classmate a pen <span class="underlined" data-label="B"><u>because</u></span> he <span class="underlined" data-label="C"><u>forgot</u></span> <span class="underlined" data-label="D"><u>to bring</u></span> one.`,
+options:["A. borrowed","B. because","C. forgot","D. to bring","E. NO ERROR"],
+correct:"A",
+topic:"Troublesome Verbs (lend vs. borrow)",
+explanation:"Borrow means to take; lend means to give. She was giving the pen, so lent is correct.",
+correction:"She lent her classmate a pen because he forgot to bring one."
+},
+{
+sentence:`4. The speaker <span class="underlined" data-label="A"><u>spoke</u></span> in a loud voice <span class="underlined" data-label="B"><u>loudly</u></span> to <span class="underlined" data-label="C"><u>emphasize</u></span> the <span class="underlined" data-label="D"><u>importance</u></span> of the message.`,
+options:["A. spoke","B. loudly","C. emphasize","D. importance","E. NO ERROR"],
+correct:"B",
+topic:"Redundancy",
+explanation:"Saying in a loud voice loudly is redundant. Only one is needed.",
+correction:"The speaker spoke in a loud voice to emphasize the importance of the message."
+},
+{
+sentence:`5. <span class="underlined" data-label="A"><u>Among</u></span> the <span class="underlined" data-label="B"><u>three athletes</u></span>, Marco is the <span class="underlined" data-label="C"><u>more</u></span> skillful in <span class="underlined" data-label="D"><u>long-distance</u></span> running.`,
+options:["A. among","B. three athletes","C. more","D. long-distance","E. NO ERROR"],
+correct:"C",
+topic:"Degree of Comparison",
+explanation:"Use most with three or more, not more.",
+correction:"Among the three athletes, Marco is the most skillful in long-distance running."
+},
+{
+sentence:`6. Please <span class="underlined" data-label="A"><u>accept</u></span> my <span class="underlined" data-label="B"><u>apology</u></span> for not being able to <span class="underlined" data-label="C"><u>except</u></span> your <span class="underlined" data-label="D"><u>invitation</u></span> yesterday.`,
+options:["A. accept","B. apology","C. except","D. invitation","E. NO ERROR"],
+correct:"C",
+topic:"Word Usage (accept vs. except)",
+explanation:"Accept means to receive, except means to exclude. Here, the second one should be accept.",
+correction:"Please accept my apology for not being able to accept your invitation yesterday."
+},
+{
+sentence:`7. Each <span class="underlined" data-label="A"><u>of</u></span> the contestants <span class="underlined" data-label="B"><u>were</u></span> asked <span class="underlined" data-label="C"><u>to prepare</u></span> a short <span class="underlined" data-label="D"><u>self-introduction</u></span>.`,
+options:["A. of","B. were","C. to prepare","D. self-introduction","E. NO ERROR"],
+correct:"B",
+topic:"Subject-Verb Agreement (Each is singular)",
+explanation:"Each is always singular, so verb should be was.",
+correction:"Each of the contestants was asked to prepare a short self-introduction."
+},
+{
+sentence:`8. She has already <span class="underlined" data-label="A"><u>choose</u></span> the <span class="underlined" data-label="B"><u>topic</u></span> for her research paper <span class="underlined" data-label="C"><u>after</u></span> careful <span class="underlined" data-label="D"><u>consideration.</u></span>`,
+options:["A. choose","B. topic","C. after","D. consideration","E. NO ERROR"],
+correct:"A",
+topic:"Troublesome Verbs (choose–chose–chosen)",
+explanation:"With has, the correct form is past participle chosen.",
+correction:"She has already chosen the topic for her research paper after careful consideration."
+},
+{
+sentence:`9. The teacher <span class="underlined" data-label="A"><u>discussed</u></span> the <span class="underlined" data-label="B"><u>equipments</u></span> <span class="underlined" data-label="C"><u>needed</u></span> for the science <span class="underlined" data-label="D"><u>experiment</u></span>.`,
+options:["A. discussed","B. equipments","C. needed","D. experiment","E. NO ERROR"],
+correct:"B",
+topic:"Noun Usage (non-count nouns)",
+explanation:"Equipment is an uncountable noun and has no plural form.",
+correction:"The teacher discussed the equipment needed for the science experiment."
+},
+{
+sentence:`10. We <span class="underlined" data-label="A"><u>returned</u></span> <span class="underlined" data-label="B"><u>back</u></span> <span class="underlined" data-label="C"><u>to the hotel</u></span> after a long <span class="underlined" data-label="D"><u>day</u></span> of sightseeing.`,
+options:["A. returned","B. back","C. to the hotel","D. day","E. NO ERROR"],
+correct:"B",
+topic:"Redundancy",
+explanation:"Returned already implies back, so saying returned back is redundant.",
+correction:"We returned to the hotel after a long day of sightseeing."
+}
+];
+
+const container = document.getElementById("questions-container");
+
+questions.forEach((q, idx) => {
+  const num = idx + 1;
+  let html = `<div class='question'><p><strong>${q.sentence}</strong></p><ul class='answers'>`;
+  q.options.forEach(opt => {
+    const letter = opt[0];
+    html += `<li><label><input type='radio' name='q${num}' value='${letter}'> ${opt}</label></li>`;
+  });
+  html += `</ul></div>`;
+  container.innerHTML += html;
+});
+
+function submitQuiz() {
+  let score = 0, resultHTML = '', explanationHTML = '<h3>Answer Explanations:</h3><ol>';
+  const unanswered = [];
+
+  questions.forEach((q, idx) => {
+    const num = idx + 1;
+    const selected = document.querySelector(`input[name='q${num}']:checked`);
+    const answer = q.correct;
+
+    if (!selected) {
+      unanswered.push(num);
+      return;
+    }
+
+    if (selected.value === answer) {
+      resultHTML += `<p class='correct'>Q${num}: Correct ✅</p>`;
+      score++;
+    } else {
+      resultHTML += `<p class='incorrect'>Q${num}: Incorrect ❌. Correct answer: ${answer}</p>`;
+    }
+
+    explanationHTML += `
+    <li>
+      <strong>Answer:</strong> ${answer}<br>
+      <strong>Topic:</strong> ${q.topic}<br>
+      <strong>Explanation:</strong> ${q.explanation}<br>
+      <em>Correct Sentence:</em> ${q.correction}
+    </li>`;
+  });
+
+  if (unanswered.length > 0) {
+    alert(`Please answer all questions. Missing: ${unanswered.join(", ")}`);
+    return;
+  }
+
+  explanationHTML += '</ol>';
+
+  let status = score >= 8 ? "Passed ✅" : "Failed ❌";
+  document.getElementById("result").innerHTML = `<h3>Your Score: ${score}/10 - ${status}</h3>${resultHTML}`;
+  document.getElementById("explanation").innerHTML = explanationHTML;
+  document.getElementById("explanation").style.display = "block";
+  document.getElementById("result").scrollIntoView({ behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
